@@ -2,6 +2,8 @@ const API_BASE = (
   import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : '')
 ).replace(/\/+$/, '');
 
+export const isDemoOnlyMode = !API_BASE;
+
 export function getToken(): string | null {
   return localStorage.getItem('wf_token');
 }
