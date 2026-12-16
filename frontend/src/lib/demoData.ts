@@ -206,6 +206,19 @@ const movements = [
     referenceNumber: 'IMP-20261215-003',
     createdAt: '2026-12-15T09:15:00.000Z',
   },
+  {
+    _id: 'demo-movement-4',
+    productSku: 'ELEC-001',
+    productName: 'Wireless Mouse',
+    movementType: 'sale_stock_out',
+    quantityBefore: 44,
+    quantityChanged: -2,
+    quantityAfter: 42,
+    employeeId: 'EMP-0001',
+    employeeName: 'Rahul Sharma',
+    referenceNumber: 'SALE-20261216-001',
+    createdAt: '2026-12-16T08:30:00.000Z',
+  },
 ];
 
 const settings = {

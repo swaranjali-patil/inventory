@@ -8,6 +8,9 @@ import {
   Boxes,
   ArrowRight,
   CheckCircle2,
+  FileSpreadsheet,
+  Search,
+  PackagePlus,
 } from 'lucide-react';
 import { apiRequest } from '../../lib/api';
 import { formatCurrency, formatDateTime, formatTime } from '../../lib/format';
@@ -96,7 +99,11 @@ export function EmployeeDashboard() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
           >
             <Clock className="w-4 h-4" />
-            {kpis.attendanceStatus === 'punched_in' ? 'Punch Out' : 'Punch In'}
+            {kpis.attendanceStatus === 'punched_in'
+              ? 'Punch Out'
+              : kpis.attendanceStatus === 'punched_out'
+              ? 'View Attendance'
+              : 'Punch In'}
           </Link>
           <Link
             to="/employee/create-sale"
@@ -140,14 +147,77 @@ export function EmployeeDashboard() {
               : 'Not Punched'
           }
           subtitle={
-            data.todayAttendance?.punchIn
+            data.todayAttendance?.punchOut
+              ? `Out at ${formatTime(data.todayAttendance.punchOut.timestamp)}`
+              : data.todayAttendance?.punchIn
               ? `In at ${formatTime(data.todayAttendance.punchIn.timestamp)}`
-              : 'Tap Punch In to start'
+              : 'No attendance recorded yet'
           }
           icon={<CheckCircle2 className="w-5 h-5" />}
           accent={kpis.attendanceStatus === 'punched_in' ? 'emerald' : 'amber'}
         />
       </div>
+
+      <section className="space-y-3">
+        <div>
+          <h3 className="text-base font-bold text-slate-900">Quick Actions</h3>
+          <p className="text-sm text-slate-500">Get to common tasks in one click.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <Link
+            to="/employee/products"
+            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-teal-300 hover:bg-teal-50/40"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+              <Search className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-slate-900">Browse Products</span>
+              <span className="block text-xs text-slate-500">Check stock and prices</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            to="/employee/my-sales"
+            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-teal-300 hover:bg-teal-50/40"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+              <ShoppingCart className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-slate-900">My Sales</span>
+              <span className="block text-xs text-slate-500">Review customer orders</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            to="/employee/stock-in"
+            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-teal-300 hover:bg-teal-50/40"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <PackagePlus className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-slate-900">Stock In</span>
+              <span className="block text-xs text-slate-500">Record incoming products</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          <Link
+            to="/employee/excel-import"
+            className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-teal-300 hover:bg-teal-50/40"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+              <FileSpreadsheet className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-slate-900">Bulk Stock-In</span>
+              <span className="block text-xs text-slate-500">View Excel import activity</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">

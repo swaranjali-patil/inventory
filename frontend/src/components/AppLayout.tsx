@@ -44,9 +44,9 @@ const employeeNav: NavItem[] = [
   { to: '/employee/attendance', label: 'Attendance', icon: <Clock className="w-4 h-4" /> },
   { to: '/employee/create-sale', label: 'Create Sale', icon: <ShoppingCart className="w-4 h-4" /> },
   { to: '/employee/my-sales', label: 'My Sales', icon: <BarChart3 className="w-4 h-4" /> },
-  { to: '/employee/stock-in', label: 'Manual Stock-In', icon: <PackagePlus className="w-4 h-4" /> },
-  { to: '/employee/excel-import', label: 'Excel Stock-In', icon: <FileSpreadsheet className="w-4 h-4" /> },
-  { to: '/employee/products', label: 'Product Search', icon: <Search className="w-4 h-4" /> },
+  { to: '/employee/products', label: 'Browse Products', icon: <Search className="w-4 h-4" /> },
+  { to: '/employee/stock-in', label: 'Stock In', icon: <PackagePlus className="w-4 h-4" /> },
+  { to: '/employee/excel-import', label: 'Bulk Stock-In', icon: <FileSpreadsheet className="w-4 h-4" /> },
 ];
 
 export function AppLayout() {
