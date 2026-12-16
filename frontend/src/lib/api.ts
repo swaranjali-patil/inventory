@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE = (
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : '')
+).replace(/\/+$/, '');
 
 export function getToken(): string | null {
   return localStorage.getItem('wf_token');
@@ -16,6 +18,10 @@ export async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (!API_BASE) {
+    throw new Error('Backend URL is not configured. Set VITE_API_URL in the frontend deployment.');
+  }
+
   const token = getToken();
   const isFormData = options.body instanceof FormData;
 

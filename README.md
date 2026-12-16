@@ -37,3 +37,12 @@ A full-stack SaaS web application built with **React + TypeScript + Tailwind CSS
    npm install
    npm run dev
    ```
+
+## Deploying on Vercel
+
+Deploy this monorepo as two Vercel projects connected to the same GitHub repository:
+
+1. **Backend project**: Set the Root Directory to `backend`. Add `JWT_SECRET` with a strong random value and `CLIENT_URL` with the frontend's deployed origin (for example, `https://your-frontend.vercel.app`). After deployment, check `https://your-backend.vercel.app/api/health`.
+2. **Frontend project**: Set the Root Directory to `frontend` and add `VITE_API_URL` with the backend URL ending in `/api` (for example, `https://your-backend.vercel.app/api`). Redeploy the frontend after setting this variable.
+
+The frontend's `VITE_API_URL` is required in production. Local development continues to use the Vite `/api` proxy. Database-backed features remain disabled in demo-only mode.
