@@ -2,9 +2,24 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './components/Toast';
+import { AppLayout } from './components/AppLayout';
 import { LoginPage } from './pages/LoginPage';
+import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { EmployeesPage } from './pages/admin/EmployeesPage';
+import { AdminAttendancePage } from './pages/admin/AdminAttendancePage';
+import { LocationSettingsPage } from './pages/admin/LocationSettingsPage';
+import { AdminSalesPage } from './pages/admin/AdminSalesPage';
+import { PerformancePage } from './pages/admin/PerformancePage';
+import { InventoryHistoryPage } from './pages/admin/InventoryHistoryPage';
+import { EmployeeDashboard } from './pages/employee/EmployeeDashboard';
+import { EmployeeAttendancePage } from './pages/employee/EmployeeAttendancePage';
+import { CreateSalePage } from './pages/employee/CreateSalePage';
+import { MySalesPage } from './pages/employee/MySalesPage';
+import { ProductsPage } from './pages/shared/ProductsPage';
+import { ManualStockInPage } from './pages/shared/ManualStockInPage';
+import { ExcelImportPage } from './pages/shared/ExcelImportPage';
 
-function RequireAuth({ children }: { children: React.ReactNode }) {
+function RequireRole({ role, children }: { role: 'admin' | 'employee'; children: React.ReactNode }) {
   const { user, loading } = useAuth();
   if (loading) {
     return (
@@ -14,37 +29,17 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
     );
   }
   if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== role) {
+    return <Navigate to={user.role === 'admin' ? '/admin/dashboard' : '/employee/dashboard'} replace />;
+  }
   return <>{children}</>;
 }
 
 function RootRedirect() {
   const { user, loading } = useAuth();
   if (loading) return null;
-  return <Navigate to={user ? '/demo' : '/login'} replace />;
-}
-
-function DemoHome() {
-  const { user, logout } = useAuth();
-  return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <section className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Demo sign-in successful</h1>
-        <p className="mt-3 text-slate-600">
-          Welcome, {user?.fullName}. Database-backed workspace features are disabled in this demo.
-        </p>
-        <p className="mt-2 text-sm text-slate-500">
-          Your {user?.role} account is active. Sign out when you are finished.
-        </p>
-        <button
-          type="button"
-          onClick={logout}
-          className="mt-6 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
-        >
-          Sign Out
-        </button>
-      </section>
-    </main>
-  );
+  if (!user) return <Navigate to="/login" replace />;
+  return <Navigate to={user.role === 'admin' ? '/admin/dashboard' : '/employee/dashboard'} replace />;
 }
 
 export function App() {
@@ -56,15 +51,40 @@ export function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/" element={<RootRedirect />} />
             <Route
-              path="/demo"
+              path="/admin"
               element={
-                <RequireAuth>
-                  <DemoHome />
-                </RequireAuth>
+                <RequireRole role="admin">
+                  <AppLayout />
+                </RequireRole>
               }
-            />
-            <Route path="/admin/*" element={<Navigate to="/demo" replace />} />
-            <Route path="/employee/*" element={<Navigate to="/demo" replace />} />
+            >
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="employees" element={<EmployeesPage />} />
+              <Route path="attendance" element={<AdminAttendancePage />} />
+              <Route path="location" element={<LocationSettingsPage />} />
+              <Route path="products" element={<ProductsPage />} />
+              <Route path="stock-in" element={<ManualStockInPage />} />
+              <Route path="excel-import" element={<ExcelImportPage />} />
+              <Route path="sales" element={<AdminSalesPage />} />
+              <Route path="performance" element={<PerformancePage />} />
+              <Route path="inventory-history" element={<InventoryHistoryPage />} />
+            </Route>
+            <Route
+              path="/employee"
+              element={
+                <RequireRole role="employee">
+                  <AppLayout />
+                </RequireRole>
+              }
+            >
+              <Route path="dashboard" element={<EmployeeDashboard />} />
+              <Route path="attendance" element={<EmployeeAttendancePage />} />
+              <Route path="create-sale" element={<CreateSalePage />} />
+              <Route path="my-sales" element={<MySalesPage />} />
+              <Route path="stock-in" element={<ManualStockInPage />} />
+              <Route path="excel-import" element={<ExcelImportPage />} />
+              <Route path="products" element={<ProductsPage />} />
+            </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

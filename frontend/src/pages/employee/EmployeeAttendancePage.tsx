@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Camera, MapPin, CheckCircle2, AlertTriangle, RefreshCw, Clock } from 'lucide-react';
-import { apiRequest } from '../../lib/api';
+import { apiRequest, isDemoOnlyMode } from '../../lib/api';
 import { formatDateTime, formatTime } from '../../lib/format';
 import { useToast } from '../../components/Toast';
 
@@ -305,19 +305,25 @@ export function EmployeeAttendancePage() {
           )}
 
           {!cameraActive && !capturedPreview && !isCompletedToday && (
-            <button
-              type="button"
-              disabled={checkingLoc}
-              onClick={verifyLocationAndStartCamera}
-              className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-            >
-              <Clock className="w-4 h-4" />
-              {checkingLoc
-                ? 'Verifying GPS Location...'
-                : isPunchedIn
-                ? 'Start Punch Out'
-                : 'Start Punch In'}
-            </button>
+            isDemoOnlyMode ? (
+              <p className="rounded-xl bg-amber-50 px-4 py-3 text-center text-sm text-amber-800">
+                Attendance actions are disabled for sample data.
+              </p>
+            ) : (
+              <button
+                type="button"
+                disabled={checkingLoc}
+                onClick={verifyLocationAndStartCamera}
+                className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+              >
+                <Clock className="w-4 h-4" />
+                {checkingLoc
+                  ? 'Verifying GPS Location...'
+                  : isPunchedIn
+                  ? 'Start Punch Out'
+                  : 'Start Punch In'}
+              </button>
+            )
           )}
 
           {isCompletedToday && today && (

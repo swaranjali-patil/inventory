@@ -1,3 +1,5 @@
+import { getDemoResponse } from './demoData';
+
 const API_BASE = (
   import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : '')
 ).replace(/\/+$/, '');
@@ -20,6 +22,14 @@ export async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (isDemoOnlyMode) {
+    const method = options.method?.toUpperCase() || 'GET';
+    if (method !== 'GET' && method !== 'HEAD') {
+      throw new Error('Sample demo mode is read-only. Changes are not saved.');
+    }
+    return Promise.resolve(getDemoResponse(endpoint) as T);
+  }
+
   if (!API_BASE) {
     throw new Error('Backend URL is not configured. Set VITE_API_URL in the frontend deployment.');
   }

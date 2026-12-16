@@ -18,6 +18,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { isDemoOnlyMode } from '../lib/api';
 
 interface NavItem {
   to: string;
@@ -163,6 +164,14 @@ export function AppLayout() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+          {isDemoOnlyMode && (
+            <div
+              role="status"
+              className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            >
+              Sample data demo — changes are not saved. Connect a database to enable live updates.
+            </div>
+          )}
           <Outlet />
         </main>
       </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Upload, CheckCircle2, AlertCircle, FileSpreadsheet } from 'lucide-react';
-import { apiRequest, getToken } from '../../lib/api';
+import { apiRequest, getToken, isDemoOnlyMode } from '../../lib/api';
 import { formatDateTime } from '../../lib/format';
 import { useToast } from '../../components/Toast';
 
@@ -56,6 +56,19 @@ export function ExcelImportPage() {
 
   const downloadTemplate = async () => {
     try {
+      if (isDemoOnlyMode) {
+        const blob = new Blob(['SKU,Product Name,Category,Quantity,Cost Price\nDEMO-001,Sample Product,General,10,100\n'], {
+          type: 'text/csv',
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sample-stock-in-template.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+
       const base = import.meta.env.VITE_API_URL || '/api';
       const res = await fetch(`${base}/import/template`, {
         headers: { Authorization: `Bearer ${getToken()}` },
@@ -128,7 +141,7 @@ export function ExcelImportPage() {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 cursor-pointer self-start"
         >
           <Download className="w-4 h-4 text-teal-600" />
-          Download Template
+          {isDemoOnlyMode ? 'Download Sample CSV' : 'Download Template'}
         </button>
       </div>
 

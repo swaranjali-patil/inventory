@@ -34,7 +34,7 @@ export function LoginPage() {
     try {
       const user = await login(data.email, data.password);
       showToast(`Welcome back, ${user.fullName}!`, 'success');
-      navigate('/demo');
+      navigate(user.role === 'admin' ? '/admin/dashboard' : '/employee/dashboard');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Login failed', 'error');
     } finally {

@@ -2,7 +2,7 @@
 
 A full-stack SaaS web application built with **React + TypeScript + Tailwind CSS** on the frontend and **Node.js + Express + TypeScript** on the backend.
 
-> **Current backend mode:** Authentication-only demo mode. MongoDB connection and database-backed API routes are disabled. The demo credentials below can sign in, but dashboard, attendance, employee, inventory, and sales data features are unavailable.
+> **Current demo mode:** MongoDB connection and database-backed API routes are disabled. The frontend shows sample dashboard, attendance, employee, inventory, and sales data after demo login. The sample data is read-only; changes are not saved.
 >
 > **Production note:** Configure a strong `JWT_SECRET` before running the backend in production.
 
@@ -45,4 +45,4 @@ Deploy this monorepo as two Vercel projects connected to the same GitHub reposit
 1. **Backend project**: Set the Root Directory to `backend`. Add `JWT_SECRET` with a strong random value and `CLIENT_URL` with the frontend's deployed origin (for example, `https://your-frontend.vercel.app`). After deployment, check `https://your-backend.vercel.app/api/health`.
 2. **Frontend project**: Set the Root Directory to `frontend` and add `VITE_API_URL` with the backend URL ending in `/api` (for example, `https://your-backend.vercel.app/api`). Redeploy the frontend after setting this variable.
 
-When `VITE_API_URL` is absent, the deployed frontend uses browser-only demo sign-in for the listed credentials; no backend request is made. To use the backend login instead, set `VITE_API_URL` to the backend URL ending in `/api` and redeploy. Local development continues to use the Vite `/api` proxy. Database-backed features remain disabled in demo-only mode.
+When `VITE_API_URL` is absent, the deployed frontend uses browser-only demo sign-in and sample data for the listed credentials; changes are not saved. To use the backend login instead, set `VITE_API_URL` to the backend URL ending in `/api` and redeploy. Local development continues to use the Vite `/api` proxy.

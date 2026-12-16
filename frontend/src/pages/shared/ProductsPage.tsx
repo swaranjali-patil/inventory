@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Search, Edit2, X, AlertTriangle } from 'lucide-react';
-import { apiRequest } from '../../lib/api';
+import { apiRequest, isDemoOnlyMode } from '../../lib/api';
 import { formatCurrency } from '../../lib/format';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../components/Toast';
@@ -153,7 +153,9 @@ export function ProductsPage() {
         <div>
           <h2 className="text-xl font-bold text-slate-900">Product Catalogue</h2>
           <p className="text-sm text-slate-500">
-            Fast indexed server-side search ({total.toLocaleString()} matching products)
+            {isDemoOnlyMode
+              ? `Sample catalogue (${total.toLocaleString()} sample products)`
+              : `Fast indexed server-side search (${total.toLocaleString()} matching products)`}
           </p>
         </div>
         {isAdmin && (

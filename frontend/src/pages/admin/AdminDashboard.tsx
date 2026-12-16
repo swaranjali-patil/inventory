@@ -19,7 +19,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from 'recharts';
-import { apiRequest } from '../../lib/api';
+import { apiRequest, isDemoOnlyMode } from '../../lib/api';
 import { formatCurrency, formatDateTime } from '../../lib/format';
 import { KpiCard } from '../../components/KpiCard';
 
@@ -111,7 +111,11 @@ export function AdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-slate-900">Executive Dashboard</h2>
-          <p className="text-sm text-slate-500">Live workforce, attendance, inventory & revenue metrics</p>
+          <p className="text-sm text-slate-500">
+            {isDemoOnlyMode
+              ? 'Sample workforce, attendance, inventory & revenue metrics'
+              : 'Live workforce, attendance, inventory & revenue metrics'}
+          </p>
         </div>
         <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start">
           {(['7d', '30d', '90d'] as const).map((r) => (
