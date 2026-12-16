@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Users,
   UserCheck,
@@ -9,6 +10,8 @@ import {
   IndianRupee,
   AlertTriangle,
   TrendingUp,
+  PackagePlus,
+  History,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -130,6 +133,30 @@ export function AdminDashboard() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <Link
+          to="/admin/stock-in"
+          className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+        >
+          <PackagePlus className="h-4 w-4" />
+          Record Stock In
+        </Link>
+        <Link
+          to="/admin/inventory-history"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+        >
+          <History className="h-4 w-4 text-teal-700" />
+          View Stock In / Out
+        </Link>
+        <Link
+          to="/admin/sales"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+        >
+          <ShoppingCart className="h-4 w-4 text-teal-700" />
+          View Sales
+        </Link>
       </div>
 
       {/* KPI Grid */}

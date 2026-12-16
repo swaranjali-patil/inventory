@@ -35,7 +35,9 @@ export function AdminSalesPage() {
     <div className="space-y-5">
       <div>
         <h2 className="text-xl font-bold text-slate-900">Sales Management</h2>
-        <p className="text-sm text-slate-500">All customer sales across employees</p>
+        <p className="text-sm text-slate-500">
+          Sales recorded by employees reduce inventory and appear as stock-out movements.
+        </p>
       </div>
 
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80">

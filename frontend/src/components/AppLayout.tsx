@@ -32,11 +32,11 @@ const adminNav: NavItem[] = [
   { to: '/admin/attendance', label: 'Attendance', icon: <Clock className="w-4 h-4" /> },
   { to: '/admin/location', label: 'Location Settings', icon: <MapPin className="w-4 h-4" /> },
   { to: '/admin/products', label: 'Products & Stock', icon: <Package className="w-4 h-4" /> },
-  { to: '/admin/stock-in', label: 'Manual Stock-In', icon: <PackagePlus className="w-4 h-4" /> },
+  { to: '/admin/stock-in', label: 'Stock In', icon: <PackagePlus className="w-4 h-4" /> },
   { to: '/admin/excel-import', label: 'Excel Import', icon: <FileSpreadsheet className="w-4 h-4" /> },
   { to: '/admin/sales', label: 'Sales Management', icon: <ShoppingCart className="w-4 h-4" /> },
   { to: '/admin/performance', label: 'Performance', icon: <BarChart3 className="w-4 h-4" /> },
-  { to: '/admin/inventory-history', label: 'Audit History', icon: <History className="w-4 h-4" /> },
+  { to: '/admin/inventory-history', label: 'Stock In / Out', icon: <History className="w-4 h-4" /> },
 ];
 
 const employeeNav: NavItem[] = [

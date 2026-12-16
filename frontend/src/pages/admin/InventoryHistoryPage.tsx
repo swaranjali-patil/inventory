@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, Search } from 'lucide-react';
 import { apiRequest } from '../../lib/api';
 import { formatDateTime } from '../../lib/format';
 
@@ -39,11 +39,45 @@ export function InventoryHistoryPage() {
     return () => clearTimeout(t);
   }, [search, movementType]);
 
+  const stockInUnits = items
+    .filter((item) => item.quantityChanged > 0)
+    .reduce((total, item) => total + item.quantityChanged, 0);
+  const stockOutUnits = items
+    .filter((item) => item.quantityChanged < 0)
+    .reduce((total, item) => total + Math.abs(item.quantityChanged), 0);
+
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-bold text-slate-900">Inventory Audit History</h2>
-        <p className="text-sm text-slate-500">Complete trail of stock-ins, Excel imports, and sales deductions</p>
+        <h2 className="text-xl font-bold text-slate-900">Stock In / Out</h2>
+        <p className="text-sm text-slate-500">
+          Review incoming stock and stock deducted by sales in one place.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-white p-5 shadow-xs">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <ArrowDownToLine className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-slate-500">Stock In</p>
+            <p className="text-2xl font-bold text-slate-900">
+              {stockInUnits.toLocaleString()} {stockInUnits === 1 ? 'unit' : 'units'}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-4 rounded-2xl border border-rose-100 bg-white p-5 shadow-xs">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-700">
+            <ArrowUpFromLine className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-slate-500">Stock Out</p>
+            <p className="text-2xl font-bold text-slate-900">
+              {stockOutUnits.toLocaleString()} {stockOutUnits === 1 ? 'unit' : 'units'}
+            </p>
+          </div>
+        </div>
       </div>
 
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row gap-3">
@@ -53,7 +87,7 @@ export function InventoryHistoryPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by SKU, product name, or reference..."
+            placeholder="Search product, SKU, or reference..."
             className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm"
           />
         </div>
@@ -62,10 +96,10 @@ export function InventoryHistoryPage() {
           onChange={(e) => setMovementType(e.target.value)}
           className="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"
         >
-          <option value="all">All Movement Types</option>
-          <option value="manual_stock_in">Manual Stock-In</option>
-          <option value="excel_stock_in">Excel Stock-In</option>
-          <option value="sale_stock_out">Sale Stock-Out</option>
+          <option value="all">All Stock Movements</option>
+          <option value="manual_stock_in">Manual Stock In</option>
+          <option value="excel_stock_in">Excel Stock In</option>
+          <option value="sale_stock_out">Sales Stock Out</option>
         </select>
       </div>
 
@@ -75,7 +109,7 @@ export function InventoryHistoryPage() {
             <thead className="bg-slate-50 border-b border-slate-200">
               <tr className="text-left text-xs font-semibold uppercase text-slate-500">
                 <th className="px-4 py-3">Product</th>
-                <th className="px-4 py-3">Type</th>
+                <th className="px-4 py-3">Direction / Type</th>
                 <th className="px-4 py-3 text-right">Before</th>
                 <th className="px-4 py-3 text-right">Change</th>
                 <th className="px-4 py-3 text-right">After</th>
@@ -104,7 +138,16 @@ export function InventoryHistoryPage() {
                       <p className="text-xs text-slate-500">{m.productSku}</p>
                     </td>
                     <td className="px-4 py-3 capitalize text-slate-700">
-                      {m.movementType.replace(/_/g, ' ')}
+                      <span
+                        className={`mb-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          m.quantityChanged >= 0
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {m.quantityChanged >= 0 ? 'Stock In' : 'Stock Out'}
+                      </span>
+                      <p className="text-xs text-slate-500">{m.movementType.replace(/_/g, ' ')}</p>
                     </td>
                     <td className="px-4 py-3 text-right text-slate-600">{m.quantityBefore}</td>
                     <td className="px-4 py-3 text-right">
