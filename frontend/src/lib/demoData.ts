@@ -1,3 +1,5 @@
+import { createSalaryRecord, type SalaryRecord } from './salary';
+
 const employees = [
   {
     _id: 'demo-employee-1',
@@ -372,6 +374,27 @@ const performanceReport = [
   },
 ];
 
+const salaryRecords: SalaryRecord[] = [
+  createSalaryRecord(
+    'EMP-0001',
+    'Rahul Sharma',
+    '2026-12',
+    { fullDays: 26, halfDays: 0, absentDays: 0 }
+  ),
+  createSalaryRecord(
+    'EMP-0002',
+    'Priya Nair',
+    '2026-12',
+    { fullDays: 24, halfDays: 2, absentDays: 0 }
+  ),
+  createSalaryRecord(
+    'EMP-0003',
+    'Aarav Patel',
+    '2026-12',
+    { fullDays: 25, halfDays: 0, absentDays: 1 }
+  ),
+];
+
 function filterSearch<T>(items: T[], query: string, fields: Array<keyof T>): T[] {
   const search = query.trim().toLowerCase();
   if (!search) return items;
@@ -467,6 +490,12 @@ export function getDemoResponse(endpoint: string): unknown {
     };
   }
   if (url.pathname === '/import/jobs') return { jobs: importJobs };
-
+  if (url.pathname === '/salary' || url.pathname === '/salary/generate') {
+    const month = params.get('month') || '2026-12';
+    const items = salaryRecords
+      .filter((record) => record.month === month)
+      .map((record) => ({ ...record }));
+    return { items, month };
+  }
   throw new Error(`No sample data is available for ${url.pathname}.`);
 }

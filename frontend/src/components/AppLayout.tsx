@@ -16,6 +16,7 @@ import {
   X,
   Building2,
   Search,
+  IndianRupee,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isDemoOnlyMode } from '../lib/api';
@@ -36,12 +37,14 @@ const adminNav: NavItem[] = [
   { to: '/admin/excel-import', label: 'Excel Import', icon: <FileSpreadsheet className="w-4 h-4" /> },
   { to: '/admin/sales', label: 'Sales Management', icon: <ShoppingCart className="w-4 h-4" /> },
   { to: '/admin/performance', label: 'Performance', icon: <BarChart3 className="w-4 h-4" /> },
+  { to: '/admin/salary', label: 'Salary Generation', icon: <IndianRupee className="w-4 h-4" /> },
   { to: '/admin/inventory-history', label: 'Stock In / Out', icon: <History className="w-4 h-4" /> },
 ];
 
 const employeeNav: NavItem[] = [
   { to: '/employee/dashboard', label: 'My Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
   { to: '/employee/attendance', label: 'Attendance', icon: <Clock className="w-4 h-4" /> },
+  { to: '/employee/salary', label: 'My Salary', icon: <IndianRupee className="w-4 h-4" /> },
   { to: '/employee/create-sale', label: 'Create Sale', icon: <ShoppingCart className="w-4 h-4" /> },
   { to: '/employee/my-sales', label: 'My Sales', icon: <BarChart3 className="w-4 h-4" /> },
   { to: '/employee/products', label: 'Browse Products', icon: <Search className="w-4 h-4" /> },

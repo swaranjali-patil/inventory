@@ -10,9 +10,11 @@ import { AdminAttendancePage } from './pages/admin/AdminAttendancePage';
 import { LocationSettingsPage } from './pages/admin/LocationSettingsPage';
 import { AdminSalesPage } from './pages/admin/AdminSalesPage';
 import { PerformancePage } from './pages/admin/PerformancePage';
+import { AdminSalaryPage } from './pages/admin/AdminSalaryPage';
 import { InventoryHistoryPage } from './pages/admin/InventoryHistoryPage';
 import { EmployeeDashboard } from './pages/employee/EmployeeDashboard';
 import { EmployeeAttendancePage } from './pages/employee/EmployeeAttendancePage';
+import { EmployeeSalaryPage } from './pages/employee/EmployeeSalaryPage';
 import { CreateSalePage } from './pages/employee/CreateSalePage';
 import { MySalesPage } from './pages/employee/MySalesPage';
 import { ProductsPage } from './pages/shared/ProductsPage';
@@ -67,6 +69,7 @@ export function App() {
               <Route path="excel-import" element={<ExcelImportPage />} />
               <Route path="sales" element={<AdminSalesPage />} />
               <Route path="performance" element={<PerformancePage />} />
+              <Route path="salary" element={<AdminSalaryPage />} />
               <Route path="inventory-history" element={<InventoryHistoryPage />} />
             </Route>
             <Route
@@ -79,6 +82,7 @@ export function App() {
             >
               <Route path="dashboard" element={<EmployeeDashboard />} />
               <Route path="attendance" element={<EmployeeAttendancePage />} />
+              <Route path="salary" element={<EmployeeSalaryPage />} />
               <Route path="create-sale" element={<CreateSalePage />} />
               <Route path="my-sales" element={<MySalesPage />} />
               <Route path="stock-in" element={<ManualStockInPage />} />

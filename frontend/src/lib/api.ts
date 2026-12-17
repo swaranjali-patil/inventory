@@ -1,8 +1,6 @@
 import { getDemoResponse } from './demoData';
 
-const API_BASE = (
-  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : '')
-).replace(/\/+$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export const isDemoOnlyMode = !API_BASE;
 
@@ -24,6 +22,9 @@ export async function apiRequest<T>(
 ): Promise<T> {
   if (isDemoOnlyMode) {
     const method = options.method?.toUpperCase() || 'GET';
+    if (method === 'POST' && endpoint.startsWith('/salary/generate')) {
+      return Promise.resolve(getDemoResponse(endpoint) as T);
+    }
     if (method !== 'GET' && method !== 'HEAD') {
       throw new Error('Sample demo mode is read-only. Changes are not saved.');
     }
