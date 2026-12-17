@@ -60,18 +60,18 @@ export function AdminSalaryPage() {
             Full day: 9:00 AM–6:00 PM • Half day: 9:00 AM–4:00 PM
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <input
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white"
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white sm:w-auto"
           />
           <button
             type="button"
             disabled={generating}
             onClick={generateSalary}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60 sm:w-auto"
           >
             <RefreshCw className={`w-4 h-4 ${generating ? 'animate-spin' : ''}`} />
             Generate

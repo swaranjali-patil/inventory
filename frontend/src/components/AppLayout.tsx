@@ -58,6 +58,21 @@ export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = user?.role === 'admin' ? adminNav : employeeNav;
+  const mobileNavItems =
+    user?.role === 'admin'
+      ? adminNav.filter((item) =>
+          ['/admin/dashboard', '/admin/employees', '/admin/attendance', '/admin/salary'].includes(
+            item.to
+          )
+        )
+      : employeeNav.filter((item) =>
+          [
+            '/employee/dashboard',
+            '/employee/attendance',
+            '/employee/salary',
+            '/employee/create-sale',
+          ].includes(item.to)
+        );
 
   const handleLogout = () => {
     logout();
@@ -148,7 +163,8 @@ export function AppLayout() {
               <Menu className="w-5 h-5" />
             </button>
             <h1 className="text-sm sm:text-base font-semibold text-slate-800 truncate">
-              Smart Workforce, Attendance & Inventory
+              <span className="sm:hidden">WorkForce Pro</span>
+              <span className="hidden sm:inline">Smart Workforce, Attendance & Inventory</span>
             </h1>
           </div>
 
@@ -166,7 +182,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-6 max-w-7xl w-full mx-auto">
           {isDemoOnlyMode && (
             <div
               role="status"
@@ -178,6 +194,28 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+
+      <nav
+        aria-label="Mobile navigation"
+        className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pt-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-4">
+          {mobileNavItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-semibold ${
+                  isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-500'
+                }`
+              }
+            >
+              {item.icon}
+              <span className="max-w-full truncate">{item.label}</span>
+            </NavLink>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }
